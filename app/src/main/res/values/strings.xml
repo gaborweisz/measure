@@ -1,0 +1,214 @@
+<resources>
+    <string name="app_name">Measure</string>
+
+    <!-- Common -->
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="rename">Rename</string>
+    <string name="open">Open</string>
+    <string name="save">Save</string>
+    <string name="close">Close</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_more">More options</string>
+
+    <!-- Home -->
+    <string name="home_measure">Measure</string>
+    <string name="home_ring_switch">Ring size</string>
+    <string name="home_ring_switch_desc">Add US, EU and UK ring sizes to the result</string>
+    <string name="home_recent">Recent measurements</string>
+    <string name="home_see_all">See all</string>
+    <string name="home_empty_recent">No measurements yet.</string>
+    <string name="home_howto_title">How to measure</string>
+    <string name="home_howto_1">Put the object flat on white paper, next to a bank card (2–3 cm away, not touching).</string>
+    <string name="home_howto_2">Hold the phone flat, 20–30 cm above the object.</string>
+    <string name="home_howto_3">Wait for all checks to turn green, then tap the shutter.</string>
+    <string name="history_title">History</string>
+    <string name="settings_title">Settings</string>
+
+    <!-- Tutorial -->
+    <string name="tutorial_step1_title">Use any bank card as a ruler</string>
+    <string name="tutorial_step1_body">A standard card (85.60 × 53.98 mm) gives the scale. Any ID-1 card works: bank, ID, loyalty or transport card, face up or face down. Its face is blurred before anything is saved.</string>
+    <string name="tutorial_step2_title">Lay it out on plain paper</string>
+    <string name="tutorial_step2_body">Place the object flat on a matte surface that contrasts with it, such as white paper under a dark object. Keep it 2–3 cm from the card, not touching.</string>
+    <string name="tutorial_step3_title">Shoot straight down</string>
+    <string name="tutorial_step3_body">Hold the phone parallel to the table, 20–30 cm above. Use soft, even light, e.g. near a window. For shiny metal, hold a sheet of white paper above the object to soften reflections.</string>
+    <string name="tutorial_next">Next</string>
+    <string name="tutorial_done">Start measuring</string>
+    <string name="tutorial_skip">Skip</string>
+
+    <!-- Camera -->
+    <string name="camera_permission_title">Camera access needed</string>
+    <string name="camera_permission_body">Measure uses the camera to photograph the object and the card. Photos are processed on the phone and never leave it.</string>
+    <string name="camera_permission_grant">Allow camera</string>
+    <string name="check_reference">Card</string>
+    <string name="check_reference_coin">Coin</string>
+    <string name="check_level">Level</string>
+    <string name="check_sharp">Sharp</string>
+    <string name="check_light">Light</string>
+    <string name="cd_check_ok">%1$s: OK</string>
+    <string name="cd_check_fail">%1$s: not yet</string>
+    <string name="camera_auto_capture">Auto-capture</string>
+    <string name="reference_card">Card</string>
+    <string name="reference_coin">Coin</string>
+    <string name="camera_help">Help</string>
+    <string name="cd_shutter">Take photo</string>
+    <string name="cd_level">Tilt %1$d degrees</string>
+    <string name="camera_analyzing">Measuring…</string>
+    <string name="camera_tap_coin">Tap the coin in the picture</string>
+    <string name="camera_coin_auto">Coin: suggest</string>
+    <string name="camera_coin_selected">Coin: %1$s</string>
+    <string name="camera_distance_closer">Move closer (about %1$s cm now)</string>
+    <string name="camera_distance_farther">Move farther away (about %1$s cm now)</string>
+    <string name="camera_distance_ok">Distance OK (about %1$s cm)</string>
+    <string name="camera_ready">Ready. Hold still.</string>
+    <string name="camera_failed_title">Retake the photo</string>
+    <string name="camera_retry">Retake</string>
+    <string name="camera_error">The camera could not take a photo. Try again.</string>
+
+    <!-- Quality messages (spec: Checks and messages) -->
+    <string name="msg_reference_not_found">Make sure the whole card is in the picture and not covered.</string>
+    <string name="msg_reference_not_found_coin">Make sure the whole coin is in the picture, then tap it.</string>
+    <string name="msg_tilted">Hold the phone flat, parallel to the table.</string>
+    <string name="msg_blurry">Hold still, or tap to focus on the object.</string>
+    <string name="msg_lighting">Move to even light; avoid direct lamps or sun.</string>
+    <string name="msg_object_at_edge">Move the object fully inside the measurement area.</string>
+    <string name="msg_multiple_objects">Several objects found. Tap an object in the photo, or use the chips below, to show its measurements.</string>
+    <string name="msg_low_contrast">Use a surface that contrasts with the object, e.g. white paper under a dark object.</string>
+    <string name="msg_low_confidence">Low confidence: retake recommended.</string>
+    <string name="msg_no_object">No object found next to the reference.</string>
+    <string name="msg_ring_not_round">Ring size needs a round ring with one round hole.</string>
+    <string name="msg_reflections_ignored">Reflections on the shiny surface were ignored and not measured as holes.</string>
+    <string name="result_outline_only">Outline only</string>
+    <string name="result_restore_reflections">Measure ignored areas as holes (%1$d)</string>
+    <string name="result_show_hidden">Show %1$d hidden</string>
+
+    <!-- Result -->
+    <string name="result_title">Result</string>
+    <string name="result_overall">Overall size</string>
+    <string name="result_overall_value">%1$s × %2$s</string>
+    <string name="result_outline">outline</string>
+    <string name="result_hole">hole</string>
+    <string name="result_shape_header">%1$s: %2$s (%3$s)</string>
+    <string name="result_positions">Hole positions</string>
+    <string name="result_offset">Centre offset x %1$s, y %2$s</string>
+    <string name="result_centred">centred</string>
+    <string name="result_wall">Narrowest wall %1$s</string>
+    <string name="result_edges">To edges: %1$s</string>
+    <string name="result_center_distance">%1$s–%2$s centre distance %3$s</string>
+    <string name="result_hidden">hidden</string>
+    <string name="result_reference">Reference</string>
+    <string name="result_reference_card">Bank card (85.60 × 53.98 mm)</string>
+    <string name="result_reference_coin">%1$s (Ø %2$s mm)</string>
+    <string name="result_reference_suggested">Suggested from size and colour. Tap to change.</string>
+    <string name="result_object_height">Object height</string>
+    <string name="result_object_height_desc">Corrects the outline for its height above the card (%1$s from the camera).</string>
+    <string name="result_save">Save</string>
+    <string name="result_share">Share</string>
+    <string name="result_retake">Retake</string>
+    <string name="result_units">Units</string>
+    <string name="result_hide">Hide</string>
+    <string name="result_show">Show</string>
+    <string name="result_change_type">Shape type</string>
+    <string name="result_type_auto">Automatic</string>
+    <string name="result_edit_outline">Adjust edge</string>
+    <string name="result_done_editing">Done</string>
+    <string name="result_reset_edit">Reset</string>
+    <string name="result_saved">Saved to history</string>
+    <string name="result_tap_shape">Tap a shape to hide it, change its type or adjust its edge.</string>
+    <string name="result_editing_hint">Drag the handles to correct the edge.</string>
+    <string name="result_object_n">Object %1$d</string>
+    <string name="result_all_objects">Show all</string>
+    <string name="result_zoom_hint">Pinch or double-tap to zoom. Tap a shape or object to select it.</string>
+    <string name="cd_fullscreen">Enlarge photo</string>
+    <string name="cd_reset_zoom">Reset zoom</string>
+    <string name="save_title">Save measurement</string>
+    <string name="save_name_hint">Name (optional)</string>
+    <string name="cd_annotated_photo">Photo with measured shapes. %1$s</string>
+    <string name="result_plus_minus">%1$s %2$s</string>
+
+    <!-- Ring -->
+    <string name="ring_title">Ring size</string>
+    <string name="ring_inner">Inner diameter</string>
+    <string name="ring_outer">Outer diameter</string>
+    <string name="ring_band">Band width</string>
+    <string name="ring_circumference">Inner circumference</string>
+    <string name="ring_eu">EU / ISO</string>
+    <string name="ring_us">US / Canada</string>
+    <string name="ring_uk">UK / Australia</string>
+    <string name="ring_or">%1$s or %2$s</string>
+    <string name="ring_boundary_note">Close to a size boundary: both sizes shown.</string>
+
+    <!-- Shape types -->
+    <string name="shape_circle">Circle</string>
+    <string name="shape_ellipse">Ellipse</string>
+    <string name="shape_rectangle">Rectangle</string>
+    <string name="shape_square">Square</string>
+    <string name="shape_polygon">Polygon</string>
+    <string name="shape_slot">Slot</string>
+    <string name="shape_irregular">Irregular</string>
+
+    <!-- Dimension names -->
+    <string name="dim_diameter">Diameter</string>
+    <string name="dim_roundness">Out of round</string>
+    <string name="dim_major">Major axis</string>
+    <string name="dim_minor">Minor axis</string>
+    <string name="dim_width">Width</string>
+    <string name="dim_height">Height</string>
+    <string name="dim_corner_radius">Corner radius</string>
+    <string name="dim_sides">Sides</string>
+    <string name="dim_side_length">Side length</string>
+    <string name="dim_across_flats">Across flats</string>
+    <string name="dim_across_corners">Across corners</string>
+    <string name="dim_length">Length</string>
+    <string name="dim_area">Area</string>
+    <string name="dim_perimeter">Perimeter</string>
+
+    <!-- Units -->
+    <string name="unit_mm">Millimetres (mm)</string>
+    <string name="unit_cm">Centimetres (cm)</string>
+    <string name="unit_inch">Inches (in)</string>
+
+    <!-- History -->
+    <string name="history_empty">Saved measurements appear here.</string>
+    <string name="history_export">Export CSV</string>
+    <string name="history_exported">CSV exported</string>
+    <string name="history_export_failed">Export failed</string>
+    <string name="history_delete_title">Delete measurement?</string>
+    <string name="history_delete_body">“%1$s” and its photo will be removed from this phone.</string>
+    <string name="history_unnamed">Measurement</string>
+    <string name="cd_thumbnail">Photo of %1$s</string>
+    <plurals name="history_holes">
+        <item quantity="one">%d hole</item>
+        <item quantity="other">%d holes</item>
+    </plurals>
+    <string name="history_ring">Ring US %1$s · EU %2$s</string>
+
+    <!-- Settings -->
+    <string name="settings_reference">Default reference</string>
+    <string name="settings_currency">Coin currency</string>
+    <string name="settings_units">Units</string>
+    <string name="settings_ring_system">Ring size system</string>
+    <string name="ring_system_auto">Automatic (by language)</string>
+    <string name="settings_object_height">Default object height</string>
+    <string name="settings_object_height_desc">Used to correct the outline of raised objects. %1$s</string>
+    <string name="settings_align_card">Align overall size to card</string>
+    <string name="settings_align_card_desc">Measure width and height along the card\'s edges instead of the smallest bounding box.</string>
+    <string name="settings_auto_capture">Auto-capture</string>
+    <string name="settings_auto_capture_desc">Take the photo after 1 second of stable framing.</string>
+    <string name="settings_language">Language</string>
+    <string name="language_system">Phone language</string>
+    <string name="language_en">English</string>
+    <string name="language_hu">Magyar</string>
+    <string name="settings_privacy">Privacy</string>
+    <string name="settings_privacy_body">All processing happens on this phone. Photos are never uploaded. The card\'s face is blurred before an image is saved or shared, so card numbers are never stored. Nothing leaves the phone unless you share it.</string>
+    <string name="settings_replay_tutorial">Replay tutorial</string>
+    <string name="currency_eur">Euro</string>
+    <string name="currency_usd">US dollar</string>
+    <string name="currency_huf">Hungarian forint</string>
+
+    <!-- Share -->
+    <string name="share_title">Share measurement</string>
+    <string name="share_subject">Measurement: %1$s</string>
+    <string name="share_footer">Measured with Measure from one photo. Values ±95 %%.</string>
+</resources>

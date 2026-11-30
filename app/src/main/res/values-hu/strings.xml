@@ -1,0 +1,214 @@
+<resources>
+    <string name="app_name">Measure</string>
+
+    <!-- Common -->
+    <string name="ok">OK</string>
+    <string name="cancel">Mégse</string>
+    <string name="delete">Törlés</string>
+    <string name="rename">Átnevezés</string>
+    <string name="open">Megnyitás</string>
+    <string name="save">Mentés</string>
+    <string name="close">Bezárás</string>
+    <string name="cd_back">Vissza</string>
+    <string name="cd_more">További lehetőségek</string>
+
+    <!-- Home -->
+    <string name="home_measure">Mérés</string>
+    <string name="home_ring_switch">Gyűrűméret</string>
+    <string name="home_ring_switch_desc">US, EU és UK gyűrűméret az eredményben</string>
+    <string name="home_recent">Legutóbbi mérések</string>
+    <string name="home_see_all">Összes</string>
+    <string name="home_empty_recent">Még nincs mérés.</string>
+    <string name="home_howto_title">Így mérj</string>
+    <string name="home_howto_1">Tedd a tárgyat laposan egy fehér papírra, egy bankkártya mellé (2–3 cm-re, ne érjenek össze).</string>
+    <string name="home_howto_2">Tartsd a telefont vízszintesen, 20–30 cm-rel a tárgy fölött.</string>
+    <string name="home_howto_3">Várd meg, hogy minden ellenőrzés zöld legyen, majd nyomd meg az exponálógombot.</string>
+    <string name="history_title">Előzmények</string>
+    <string name="settings_title">Beállítások</string>
+
+    <!-- Tutorial -->
+    <string name="tutorial_step1_title">Bármelyik bankkártya lehet a vonalzó</string>
+    <string name="tutorial_step1_body">A szabványos kártya (85,60 × 53,98 mm) adja a léptéket. Bármilyen ID-1 kártya jó: bank-, személyi, hűség- vagy bérletkártya, színével felfelé vagy lefelé. A kártya előlapja mentés előtt elmosódik.</string>
+    <string name="tutorial_step2_title">Egyszerű papíron helyezd el</string>
+    <string name="tutorial_step2_body">Tedd a tárgyat laposan egy matt, vele kontrasztos felületre, például sötét tárgy alá fehér papírt. Legyen 2–3 cm-re a kártyától, ne érjenek össze.</string>
+    <string name="tutorial_step3_title">Fotózz egyenesen felülről</string>
+    <string name="tutorial_step3_body">Tartsd a telefont az asztallal párhuzamosan, 20–30 cm magasan. Használj lágy, egyenletes fényt, például ablak mellett. Fényes fémnél tarts egy fehér papírlapot a tárgy fölé, hogy tompítsd a tükröződést.</string>
+    <string name="tutorial_next">Tovább</string>
+    <string name="tutorial_done">Mérés indítása</string>
+    <string name="tutorial_skip">Kihagyás</string>
+
+    <!-- Camera -->
+    <string name="camera_permission_title">Kamera-hozzáférés szükséges</string>
+    <string name="camera_permission_body">A Measure a kamerával fényképezi le a tárgyat és a kártyát. A fotók feldolgozása a telefonon történik, és soha nem hagyják el azt.</string>
+    <string name="camera_permission_grant">Kamera engedélyezése</string>
+    <string name="check_reference">Kártya</string>
+    <string name="check_reference_coin">Érme</string>
+    <string name="check_level">Vízszint</string>
+    <string name="check_sharp">Élesség</string>
+    <string name="check_light">Fény</string>
+    <string name="cd_check_ok">%1$s: rendben</string>
+    <string name="cd_check_fail">%1$s: még nem</string>
+    <string name="camera_auto_capture">Automatikus fotó</string>
+    <string name="reference_card">Kártya</string>
+    <string name="reference_coin">Érme</string>
+    <string name="camera_help">Súgó</string>
+    <string name="cd_shutter">Fotó készítése</string>
+    <string name="cd_level">Dőlés %1$d fok</string>
+    <string name="camera_analyzing">Mérés…</string>
+    <string name="camera_tap_coin">Koppints az érmére a képen</string>
+    <string name="camera_coin_auto">Érme: javaslat</string>
+    <string name="camera_coin_selected">Érme: %1$s</string>
+    <string name="camera_distance_closer">Menj közelebb (most kb. %1$s cm)</string>
+    <string name="camera_distance_farther">Menj távolabb (most kb. %1$s cm)</string>
+    <string name="camera_distance_ok">Távolság rendben (kb. %1$s cm)</string>
+    <string name="camera_ready">Kész. Tartsd mozdulatlanul.</string>
+    <string name="camera_failed_title">Készíts új fotót</string>
+    <string name="camera_retry">Új fotó</string>
+    <string name="camera_error">A kamera nem tudott fotót készíteni. Próbáld újra.</string>
+
+    <!-- Quality messages -->
+    <string name="msg_reference_not_found">Ügyelj rá, hogy a teljes kártya látszódjon a képen, és semmi ne takarja.</string>
+    <string name="msg_reference_not_found_coin">Ügyelj rá, hogy a teljes érme látszódjon a képen, majd koppints rá.</string>
+    <string name="msg_tilted">Tartsd a telefont vízszintesen, az asztallal párhuzamosan.</string>
+    <string name="msg_blurry">Tartsd mozdulatlanul, vagy koppints a tárgyra az élességhez.</string>
+    <string name="msg_lighting">Menj egyenletes fényre; kerüld a közvetlen lámpát vagy napfényt.</string>
+    <string name="msg_object_at_edge">Tedd a tárgyat teljesen a mérési területen belülre.</string>
+    <string name="msg_multiple_objects">Több tárgyat találtam. Koppints egy tárgyra a fotón, vagy használd a lenti gombokat, hogy megjelenjenek a méretei.</string>
+    <string name="msg_low_contrast">Használj a tárggyal kontrasztos felületet, például fehér papírt sötét tárgy alá.</string>
+    <string name="msg_low_confidence">Alacsony megbízhatóság: új fotó ajánlott.</string>
+    <string name="msg_no_object">Nem találtam tárgyat a referencia mellett.</string>
+    <string name="msg_ring_not_round">A gyűrűmérethez kerek gyűrű kell, egy kerek lyukkal.</string>
+    <string name="msg_reflections_ignored">A fényes felület tükröződéseit figyelmen kívül hagytam, nem mértem őket lyukként.</string>
+    <string name="result_outline_only">Csak a körvonal</string>
+    <string name="result_restore_reflections">Kihagyott területek mérése lyukként (%1$d)</string>
+    <string name="result_show_hidden">%1$d elrejtett mutatása</string>
+
+    <!-- Result -->
+    <string name="result_title">Eredmény</string>
+    <string name="result_overall">Teljes méret</string>
+    <string name="result_overall_value">%1$s × %2$s</string>
+    <string name="result_outline">körvonal</string>
+    <string name="result_hole">lyuk</string>
+    <string name="result_shape_header">%1$s: %2$s (%3$s)</string>
+    <string name="result_positions">Lyukak helyzete</string>
+    <string name="result_offset">Középpont eltolás x %1$s, y %2$s</string>
+    <string name="result_centred">középen</string>
+    <string name="result_wall">Legkeskenyebb fal %1$s</string>
+    <string name="result_edges">Élektől: %1$s</string>
+    <string name="result_center_distance">%1$s–%2$s középpontok távolsága %3$s</string>
+    <string name="result_hidden">elrejtve</string>
+    <string name="result_reference">Referencia</string>
+    <string name="result_reference_card">Bankkártya (85,60 × 53,98 mm)</string>
+    <string name="result_reference_coin">%1$s (Ø %2$s mm)</string>
+    <string name="result_reference_suggested">Méret és szín alapján javasolt. Koppints a módosításhoz.</string>
+    <string name="result_object_height">Tárgy magassága</string>
+    <string name="result_object_height_desc">A körvonalat a kártya feletti magassághoz igazítja (%1$s a kamerától).</string>
+    <string name="result_save">Mentés</string>
+    <string name="result_share">Megosztás</string>
+    <string name="result_retake">Új fotó</string>
+    <string name="result_units">Mértékegység</string>
+    <string name="result_hide">Elrejtés</string>
+    <string name="result_show">Megjelenítés</string>
+    <string name="result_change_type">Alakzat típusa</string>
+    <string name="result_type_auto">Automatikus</string>
+    <string name="result_edit_outline">Él igazítása</string>
+    <string name="result_done_editing">Kész</string>
+    <string name="result_reset_edit">Visszaállítás</string>
+    <string name="result_saved">Mentve az előzményekbe</string>
+    <string name="result_tap_shape">Koppints egy alakzatra az elrejtéshez, a típus módosításához vagy az él igazításához.</string>
+    <string name="result_editing_hint">Húzd a fogantyúkat az él javításához.</string>
+    <string name="result_object_n">%1$d. tárgy</string>
+    <string name="result_all_objects">Összes mutatása</string>
+    <string name="result_zoom_hint">Csípd össze vagy koppints duplán a nagyításhoz. Koppints egy alakzatra vagy tárgyra a kijelöléshez.</string>
+    <string name="cd_fullscreen">Fotó nagyítása</string>
+    <string name="cd_reset_zoom">Nagyítás visszaállítása</string>
+    <string name="save_title">Mérés mentése</string>
+    <string name="save_name_hint">Név (nem kötelező)</string>
+    <string name="cd_annotated_photo">Fotó a mért alakzatokkal. %1$s</string>
+    <string name="result_plus_minus">%1$s %2$s</string>
+
+    <!-- Ring -->
+    <string name="ring_title">Gyűrűméret</string>
+    <string name="ring_inner">Belső átmérő</string>
+    <string name="ring_outer">Külső átmérő</string>
+    <string name="ring_band">Sínszélesség</string>
+    <string name="ring_circumference">Belső kerület</string>
+    <string name="ring_eu">EU / ISO</string>
+    <string name="ring_us">USA / Kanada</string>
+    <string name="ring_uk">UK / Ausztrália</string>
+    <string name="ring_or">%1$s vagy %2$s</string>
+    <string name="ring_boundary_note">Mérethatár közelében: mindkét méret látszik.</string>
+
+    <!-- Shape types -->
+    <string name="shape_circle">Kör</string>
+    <string name="shape_ellipse">Ellipszis</string>
+    <string name="shape_rectangle">Téglalap</string>
+    <string name="shape_square">Négyzet</string>
+    <string name="shape_polygon">Sokszög</string>
+    <string name="shape_slot">Hosszlyuk</string>
+    <string name="shape_irregular">Szabálytalan</string>
+
+    <!-- Dimension names -->
+    <string name="dim_diameter">Átmérő</string>
+    <string name="dim_roundness">Körkörösségi eltérés</string>
+    <string name="dim_major">Nagytengely</string>
+    <string name="dim_minor">Kistengely</string>
+    <string name="dim_width">Szélesség</string>
+    <string name="dim_height">Magasság</string>
+    <string name="dim_corner_radius">Saroksugár</string>
+    <string name="dim_sides">Oldalak</string>
+    <string name="dim_side_length">Oldalhossz</string>
+    <string name="dim_across_flats">Laptávolság</string>
+    <string name="dim_across_corners">Csúcstávolság</string>
+    <string name="dim_length">Hossz</string>
+    <string name="dim_area">Terület</string>
+    <string name="dim_perimeter">Kerület</string>
+
+    <!-- Units -->
+    <string name="unit_mm">Milliméter (mm)</string>
+    <string name="unit_cm">Centiméter (cm)</string>
+    <string name="unit_inch">Hüvelyk (in)</string>
+
+    <!-- History -->
+    <string name="history_empty">A mentett mérések itt jelennek meg.</string>
+    <string name="history_export">CSV exportálása</string>
+    <string name="history_exported">CSV exportálva</string>
+    <string name="history_export_failed">Az exportálás nem sikerült</string>
+    <string name="history_delete_title">Törlöd a mérést?</string>
+    <string name="history_delete_body">„%1$s” és a fotója törlődik erről a telefonról.</string>
+    <string name="history_unnamed">Mérés</string>
+    <string name="cd_thumbnail">%1$s fotója</string>
+    <plurals name="history_holes">
+        <item quantity="one">%d lyuk</item>
+        <item quantity="other">%d lyuk</item>
+    </plurals>
+    <string name="history_ring">Gyűrű US %1$s · EU %2$s</string>
+
+    <!-- Settings -->
+    <string name="settings_reference">Alapértelmezett referencia</string>
+    <string name="settings_currency">Érme pénzneme</string>
+    <string name="settings_units">Mértékegység</string>
+    <string name="settings_ring_system">Gyűrűméret-rendszer</string>
+    <string name="ring_system_auto">Automatikus (nyelv szerint)</string>
+    <string name="settings_object_height">Alapértelmezett tárgymagasság</string>
+    <string name="settings_object_height_desc">A kiemelkedő tárgyak körvonalának korrekciójához. %1$s</string>
+    <string name="settings_align_card">Teljes méret a kártyához igazítva</string>
+    <string name="settings_align_card_desc">A szélességet és magasságot a kártya élei mentén méri a legkisebb befoglaló téglalap helyett.</string>
+    <string name="settings_auto_capture">Automatikus fotó</string>
+    <string name="settings_auto_capture_desc">A fotó 1 másodperc stabil keretezés után elkészül.</string>
+    <string name="settings_language">Nyelv</string>
+    <string name="language_system">A telefon nyelve</string>
+    <string name="language_en">English</string>
+    <string name="language_hu">Magyar</string>
+    <string name="settings_privacy">Adatvédelem</string>
+    <string name="settings_privacy_body">Minden feldolgozás ezen a telefonon történik. A fotók soha nem kerülnek feltöltésre. A kártya előlapja elmosódik, mielőtt egy kép mentésre vagy megosztásra kerül, így a kártyaszámokat sosem tároljuk. Semmi sem hagyja el a telefont, hacsak meg nem osztod.</string>
+    <string name="settings_replay_tutorial">Bemutató újra</string>
+    <string name="currency_eur">Euró</string>
+    <string name="currency_usd">Amerikai dollár</string>
+    <string name="currency_huf">Magyar forint</string>
+
+    <!-- Share -->
+    <string name="share_title">Mérés megosztása</string>
+    <string name="share_subject">Mérés: %1$s</string>
+    <string name="share_footer">Egy fotóból mérve a Measure alkalmazással. Értékek ±95 %%.</string>
+</resources>

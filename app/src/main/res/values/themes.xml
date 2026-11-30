@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AppCompat parent so per-app language switching works on Android 8–12 too. -->
+    <style name="Theme.Measure" parent="Theme.AppCompat.DayNight.NoActionBar" />
+</resources>
