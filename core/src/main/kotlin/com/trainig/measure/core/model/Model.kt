@@ -65,8 +65,13 @@ data class HeightCorrection(
     /** Point on the plane directly below the camera, mm. */
     val nadir: Vec2,
     val heightSigmaMm: Double = 0.5,
+    /**
+     * Height of the plane the scale was taken on (the card's top face, 0.76 mm for an
+     * ID-1 card). Objects are corrected relative to it, not to the surface.
+     */
+    val referenceHeightMm: Double = 0.0,
 ) {
-    val factor: Double get() = (cameraDistanceMm - objectHeightMm) / cameraDistanceMm
+    val factor: Double get() = (cameraDistanceMm - (objectHeightMm - referenceHeightMm)) / cameraDistanceMm
 }
 
 /** Everything needed to (re)compute measurements from raw contours. */

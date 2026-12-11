@@ -22,6 +22,7 @@ object References {
     const val CARD_WIDTH_MM = 85.60
     const val CARD_HEIGHT_MM = 53.98
     const val CARD_CORNER_RADIUS_MM = 3.18
+    const val CARD_THICKNESS_MM = 0.76
     const val CARD_ASPECT = CARD_WIDTH_MM / CARD_HEIGHT_MM
 
     /** Relative manufacturing tolerance assumed for the card (1σ). */

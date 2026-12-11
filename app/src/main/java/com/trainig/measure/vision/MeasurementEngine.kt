@@ -53,6 +53,8 @@ data class EngineInput(
     val coinTap: Vec2? = null,
     val objectHeightMm: Double = 2.0,
     val ringSizing: Boolean = false,
+    /** Measure only the outer outline; holes, print, reflections and cracks are ignored. */
+    val outlineOnly: Boolean = true,
     val alignToCard: Boolean = false,
     /** Gravity reaction in device coordinates at capture (x right, y up, z out of screen), if known. */
     val gravity: DoubleArray? = null,
@@ -164,7 +166,9 @@ class MeasurementEngine {
         Core.subtract(surface, refMask, surface)
 
         // 5–6. Segment and extract sub-pixel contours with hierarchy.
-        val seg = Segmenter.segment(rectGray, valid, refMask, surface, s)
+        // Outline only: holes, print, reflections and cracks inside the object are ignored.
+        // Ring sizing still needs the inner hole, so it keeps the full contour tree.
+        val seg = Segmenter.segment(rectGray, valid, refMask, surface, s, outlineOnly = input.outlineOnly && !input.ringSizing)
         if (seg.contrast < 12) throw Fail(QualityIssue.LOW_CONTRAST)
         val usable = seg.objects.filter { !it.touchesEdge && !it.touchesReference }
         if (usable.isEmpty()) {
@@ -192,7 +196,8 @@ class MeasurementEngine {
 
         // 7. Uncertainty inputs.
         val edgeSigmaMm = (0.2 + 0.1 * seg.edgeWidthPx) / s
-        val hc = pose?.let { HeightCorrection(input.objectHeightMm, it.distanceMm, it.nadir) }
+        val refHeight = if (input.reference == ReferenceKind.CARD) References.CARD_THICKNESS_MM else 0.0
+        val hc = pose?.let { HeightCorrection(input.objectHeightMm, it.distanceMm, it.nadir, referenceHeightMm = refHeight) }
         val ctx = MeasureContext(
             reference = ref.info,
             scaleRelSigma = ref.scaleRelSigma,

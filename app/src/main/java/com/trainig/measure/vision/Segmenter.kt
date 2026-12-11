@@ -145,6 +145,11 @@ object Segmenter {
         pxPerMm: Double,
         minObjectAreaMm2: Double = 8.0,
         minHoleAreaMm2: Double = 0.4,
+        /**
+         * Measure only the outer outline: everything inside it (holes, print, reflections,
+         * cracks) is filled, and small notches in the edge from glare are closed.
+         */
+        outlineOnly: Boolean = false,
     ): Segmentation {
         val blurred = Mat()
         val sigma = max(0.7, 0.06 * pxPerMm)
@@ -211,6 +216,7 @@ object Segmenter {
         val kClose = odd(0.4 * pxPerMm)
         Imgproc.morphologyEx(fg, fg, Imgproc.MORPH_OPEN, Imgproc.getStructuringElement(Imgproc.MORPH_ELLIPSE, Size(kOpen, kOpen)))
         Imgproc.morphologyEx(fg, fg, Imgproc.MORPH_CLOSE, Imgproc.getStructuringElement(Imgproc.MORPH_ELLIPSE, Size(kClose, kClose)))
+        if (outlineOnly) fillInterior(fg, pxPerMm)
 
         val edgeImg = GrayImage.from(edgeZone)
         val refImg = GrayImage.from(refZone)
@@ -359,6 +365,23 @@ object Segmenter {
             listOf(compMat, grown, surfaceLike, bl, us, sub).forEach { it.release() }
         }
         listOf(glare, gLabels, gStats, gCent, fLabels, fStats, fCent, grow).forEach { it.release() }
+    }
+
+    /**
+     * Closes edge notches up to ~1 mm wide (glare or a chipped edge biting into the outline),
+     * then fills every outer contour solid so nothing inside it can become a hole or a
+     * separate object.
+     */
+    private fun fillInterior(fg: Mat, pxPerMm: Double) {
+        val k = odd(1.0 * pxPerMm)
+        Imgproc.morphologyEx(fg, fg, Imgproc.MORPH_CLOSE, Imgproc.getStructuringElement(Imgproc.MORPH_ELLIPSE, Size(k, k)))
+        val outer = ArrayList<MatOfPoint>()
+        val hierarchy = Mat()
+        val tmp = fg.clone()
+        Imgproc.findContours(tmp, outer, hierarchy, Imgproc.RETR_EXTERNAL, Imgproc.CHAIN_APPROX_SIMPLE)
+        Imgproc.drawContours(fg, outer, -1, Scalar(255.0), -1)
+        tmp.release(); hierarchy.release()
+        outer.forEach { it.release() }
     }
 
     private fun odd(v: Double): Double {

@@ -79,10 +79,10 @@ class EngineInstrumentedTest {
         return bos.toByteArray()
     }
 
-    private fun run(jpeg: ByteArray, ring: Boolean = false): EngineOutcome.Success {
+    private fun run(jpeg: ByteArray, ring: Boolean = false, outlineOnly: Boolean = false): EngineOutcome.Success {
         val t0 = System.currentTimeMillis()
         val outcome = MeasurementEngine().analyze(
-            EngineInput(jpeg = jpeg, rotationDegrees = 0, intrinsics = null, reference = ReferenceKind.CARD, objectHeightMm = 0.0, ringSizing = ring)
+            EngineInput(jpeg = jpeg, rotationDegrees = 0, intrinsics = null, reference = ReferenceKind.CARD, objectHeightMm = 0.0, ringSizing = ring, outlineOnly = outlineOnly)
         )
         Log.i("EngineTest", "analysis took ${System.currentTimeMillis() - t0} ms: $outcome")
         if (outcome !is EngineOutcome.Success) fail("Engine failed: $outcome")
@@ -257,6 +257,33 @@ class EngineInstrumentedTest {
         assertEquals(6.0, holes[0].dims.first { it.kind == DimensionKind.DIAMETER }.value, 0.15)
         assertTrue(r.raw[0].ignoredHoles.isNotEmpty())
         assertTrue(com.trainig.measure.core.model.QualityIssue.REFLECTIONS_IGNORED in obj.issues)
+    }
+
+    @Test
+    fun outlineOnlyIgnoresEverythingInside() {
+        val bg = Color.rgb(238, 238, 234)
+        val plate = Color.rgb(48, 48, 48)
+        val jpeg = photo { c, p ->
+            p.color = plate
+            c.drawRect(RectF(150f, 40f, 200f, 70f), p)
+            // Glare, printed text-like marks, a crack and a real hole: all inside the outline.
+            p.shader = android.graphics.RadialGradient(165f, 55f, 6f, Color.WHITE, plate, android.graphics.Shader.TileMode.CLAMP)
+            c.drawCircle(165f, 55f, 6f, p)
+            p.shader = null
+            p.color = Color.WHITE
+            c.drawRect(RectF(155f, 68.5f, 175f, 70f), p)
+            p.color = bg
+            for (i in 0 until 5) c.drawRect(RectF(175f + 3 * i, 45f, 176.5f + 3 * i, 50f), p)
+            c.drawRect(RectF(160f, 63f, 180f, 63.6f), p)
+            c.drawCircle(190f, 62f, 3f, p)
+        }
+        val r = run(jpeg, outlineOnly = true).result
+        val obj = r.current!!
+        assertEquals(1, r.objects.size)
+        assertEquals(1, obj.shapes.size)
+        assertEquals(ShapeType.RECTANGLE, obj.outline.type)
+        assertEquals(50.0, obj.outline.dims.first { it.kind == DimensionKind.WIDTH }.value, 0.15)
+        assertEquals(30.0, obj.outline.dims.first { it.kind == DimensionKind.HEIGHT }.value, 0.15)
     }
 
     @Test
