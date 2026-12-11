@@ -132,6 +132,7 @@ class CameraViewModel @Inject constructor(
                 objectHeightMm = s.objectHeightMm,
                 ringSizing = s.ringSizing,
                 alignToCard = s.alignToCard,
+                outlineOnly = s.outlineOnly,
                 gravity = tilt.value.takeIf { it.z != 0f }?.let { doubleArrayOf(it.x.toDouble(), it.y.toDouble(), it.z.toDouble()) },
             )
             val outcome = withContext(Dispatchers.Default) {

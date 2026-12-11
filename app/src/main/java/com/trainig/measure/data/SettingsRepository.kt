@@ -32,6 +32,8 @@ data class AppSettings(
     val ringSizing: Boolean = false,
     val autoCapture: Boolean = false,
     val alignToCard: Boolean = false,
+    /** Measure only the outer outline (ignore holes, print, reflections, cracks). */
+    val outlineOnly: Boolean = true,
     val tutorialSeen: Boolean = false,
 ) {
     fun effectiveRingSystem(locale: Locale = Locale.getDefault()): RingSystem =
@@ -53,6 +55,7 @@ class SettingsRepository @Inject constructor(@ApplicationContext private val con
         val ringSizing = booleanPreferencesKey("ring_sizing")
         val autoCapture = booleanPreferencesKey("auto_capture")
         val alignToCard = booleanPreferencesKey("align_to_card")
+        val outlineOnly = booleanPreferencesKey("outline_only")
         val tutorialSeen = booleanPreferencesKey("tutorial_seen")
     }
 
@@ -70,6 +73,7 @@ class SettingsRepository @Inject constructor(@ApplicationContext private val con
             ringSizing = p[Keys.ringSizing] ?: false,
             autoCapture = p[Keys.autoCapture] ?: false,
             alignToCard = p[Keys.alignToCard] ?: false,
+            outlineOnly = p[Keys.outlineOnly] ?: true,
             tutorialSeen = p[Keys.tutorialSeen] ?: false,
         )
     }
@@ -88,5 +92,6 @@ class SettingsRepository @Inject constructor(@ApplicationContext private val con
     suspend fun setRingSizing(v: Boolean) = context.dataStore.edit { it[Keys.ringSizing] = v }
     suspend fun setAutoCapture(v: Boolean) = context.dataStore.edit { it[Keys.autoCapture] = v }
     suspend fun setAlignToCard(v: Boolean) = context.dataStore.edit { it[Keys.alignToCard] = v }
+    suspend fun setOutlineOnly(v: Boolean) = context.dataStore.edit { it[Keys.outlineOnly] = v }
     suspend fun setTutorialSeen(v: Boolean) = context.dataStore.edit { it[Keys.tutorialSeen] = v }
 }

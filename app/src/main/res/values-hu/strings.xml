@@ -192,6 +192,8 @@
     <string name="ring_system_auto">Automatikus (nyelv szerint)</string>
     <string name="settings_object_height">Alapértelmezett tárgymagasság</string>
     <string name="settings_object_height_desc">A kiemelkedő tárgyak körvonalának korrekciójához. %1$s</string>
+    <string name="settings_outline_only">Csak a körvonal</string>
+    <string name="settings_outline_only_desc">Csak a külső élt méri. A tárgyon belüli lyukakat, feliratokat, tükröződéseket és repedéseket figyelmen kívül hagyja. A gyűrűméret mindig a lyukat méri.</string>
     <string name="settings_align_card">Teljes méret a kártyához igazítva</string>
     <string name="settings_align_card_desc">A szélességet és magasságot a kártya élei mentén méri a legkisebb befoglaló téglalap helyett.</string>
     <string name="settings_auto_capture">Automatikus fotó</string>

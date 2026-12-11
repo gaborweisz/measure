@@ -67,6 +67,7 @@ class SettingsViewModel @Inject constructor(private val repo: SettingsRepository
     fun setRingSystem(v: RingSystem?) = viewModelScope.launch { repo.setRingSystem(v) }
     fun setObjectHeight(v: Double) = viewModelScope.launch { repo.setObjectHeight(v) }
     fun setAlign(v: Boolean) = viewModelScope.launch { repo.setAlignToCard(v) }
+    fun setOutlineOnly(v: Boolean) = viewModelScope.launch { repo.setOutlineOnly(v) }
     fun setAutoCapture(v: Boolean) = viewModelScope.launch { repo.setAutoCapture(v) }
 }
 
@@ -123,6 +124,7 @@ fun SettingsScreen(onBack: () -> Unit, onTutorial: () -> Unit, vm: SettingsViewM
                 )
             }
             SwitchRow(stringResource(R.string.settings_auto_capture), stringResource(R.string.settings_auto_capture_desc), s.autoCapture, vm::setAutoCapture)
+            SwitchRow(stringResource(R.string.settings_outline_only), stringResource(R.string.settings_outline_only_desc), s.outlineOnly, vm::setOutlineOnly)
             SwitchRow(stringResource(R.string.settings_align_card), stringResource(R.string.settings_align_card_desc), s.alignToCard, vm::setAlign)
             Section(stringResource(R.string.settings_language)) {
                 val current = AppCompatDelegate.getApplicationLocales().toLanguageTags()

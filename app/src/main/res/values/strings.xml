@@ -192,6 +192,8 @@
     <string name="ring_system_auto">Automatic (by language)</string>
     <string name="settings_object_height">Default object height</string>
     <string name="settings_object_height_desc">Used to correct the outline of raised objects. %1$s</string>
+    <string name="settings_outline_only">Outline only</string>
+    <string name="settings_outline_only_desc">Measure only the outer edge. Holes, print, reflections and cracks inside the object are ignored. Ring sizing always measures the hole.</string>
     <string name="settings_align_card">Align overall size to card</string>
     <string name="settings_align_card_desc">Measure width and height along the card\'s edges instead of the smallest bounding box.</string>
     <string name="settings_auto_capture">Auto-capture</string>
