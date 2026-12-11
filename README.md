@@ -1,6 +1,6 @@
 # Measure
 
-Measure is an Android app that measures flat objects in millimetres from a single photo. Lay the object next to a bank card (or a known coin) and take one photo. The app gives the object's outline and every hole or cut-out inside it: circles by diameter, rectangles by width and height, and other shapes by their bounding box. It also shows where each hole sits. For rings it can add the ring size in US, EU/ISO and UK sizes.
+Measure is an Android app that measures flat objects in millimetres from a single photo. Lay the object next to a bank card (or a known coin) and take one photo. By default the app measures only the object's outer outline: circles by diameter, rectangles by width and height, and other shapes by their bounding box. Reflections, printing, cracks and holes inside the object are ignored. Turn off **Outline only** in Settings to also measure every hole or cut-out and see where each one sits. For rings it can add the ring size in US, EU/ISO and UK sizes.
 
 Everything runs on the phone. Photos never leave the device.
 
@@ -8,8 +8,11 @@ Everything runs on the phone. Photos never leave the device.
 
 1. Place the object flat next to a bank card on a plain, matte surface. White paper works best.
 2. The live camera view checks that the card is detected, the phone is roughly parallel to the surface, and the image is sharp.
-3. After capture, the app removes lens distortion and fits the card's edges to sub-pixel precision. It then maps the photo to a flat, metric view of the surface.
-4. The object is segmented, each shape is classified and measured, and the results are drawn on the photo with an accuracy estimate.
+3. After capture, the app removes lens distortion and fits the card's outer edges to sub-pixel precision. Printing, the chip or a coloured border near the edge are not mistaken for the edge. It then maps the photo to a flat, metric view of the surface.
+4. The object is segmented. In outline-only mode, small notches in the edge (for example from glare) are closed and everything inside the outline is filled. Each shape is classified and measured, and the results are drawn on the photo with an accuracy estimate.
+5. Because the object's top edge is closer to the camera than the surface, the measurement is corrected for the object's height, measured from the card's top face (0.76 mm). Set **Object height** in Settings to the object's real thickness, or 0 for paper-thin items. The default is 2 mm.
+
+Ring sizing always measures the inner hole, even when **Outline only** is on.
 
 Scale references:
 
